@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 후쿠오카 가족여행 가이드</title>
+<style>
+  :root{
+    --navy:#1f2937; --blue:#2563eb; --lightblue:#eff6ff; --orange:#f97316;
+    --lightorange:#fff7ed; --red:#dc2626; --lightred:#fef2f2; --green:#16a34a;
+    --lightgreen:#f0fdf4; --gray:#6b7280; --lightgray:#f8fafc; --border:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    background:var(--lightgray); color:var(--navy); line-height:1.6;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 0 60px;}
+
+  /* Header */
+  .hero{
+    background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#38bdf8 100%);
+    color:#fff; padding:40px 24px 32px; text-align:center;
+    border-radius:0 0 28px 28px;
+  }
+  .hero .eyebrow{font-size:13px; letter-spacing:2px; opacity:.85; text-transform:uppercase;}
+  .hero h1{margin:8px 0 6px; font-size:26px; font-weight:800;}
+  .hero .sub{font-size:14px; opacity:.9;}
+  .hero .badges{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px;}
+  .hero .badge{
+    background:rgba(255,255,255,.18); padding:6px 12px; border-radius:999px;
+    font-size:12.5px; backdrop-filter:blur(2px);
+  }
+
+  /* Alert banner */
+  .alert{
+    margin:20px 20px 0; background:var(--lightred); border:1px solid #fecaca;
+    border-left:5px solid var(--red); border-radius:12px; padding:16px 18px;
+  }
+  .alert h3{margin:0 0 6px; font-size:15px; color:var(--red); display:flex; align-items:center; gap:6px;}
+  .alert p{margin:4px 0; font-size:13.5px; color:#374151;}
+  .alert b{color:var(--red);}
+
+  section{padding:28px 20px 4px;}
+  .sec-title{
+    font-size:19px; font-weight:800; margin:0 0 4px; display:flex; align-items:center; gap:8px;
+  }
+  .sec-desc{font-size:13px; color:var(--gray); margin:0 0 16px;}
+
+  /* Overview grid */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:520px){.grid{grid-template-columns:1fr;}}
+  .card{
+    background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px 18px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .card .label{font-size:12px; color:var(--gray); font-weight:700; margin-bottom:4px;}
+  .card .value{font-size:14.5px; font-weight:600; color:var(--navy);}
+  .card.wide{grid-column:1/-1;}
+  .card.warn{background:var(--lightorange); border-color:#fed7aa;}
+  .card.warn .label{color:var(--orange);}
+  .note{font-size:12px; color:var(--gray); margin-top:8px; line-height:1.5;}
+
+  /* Day tabs — pure CSS (no JS needed), works even in preview viewers that block scripts */
+  .tab-radio{position:absolute; opacity:0; width:0; height:0; pointer-events:none;}
+  .tabs{display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;}
+  .tab-btn{
+    flex:1; min-width:100px; padding:12px 10px; border-radius:12px; border:1px solid var(--border);
+    background:#fff; font-weight:700; font-size:13.5px; color:var(--gray); cursor:pointer; text-align:center;
+    transition:all .15s; user-select:none; display:block;
+  }
+  .day-panel{display:none;}
+  #tabday1:checked ~ #day1,
+  #tabday2:checked ~ #day2,
+  #tabday3:checked ~ #day3{display:block;}
+  #tabday1:checked ~ .tabs label[for="tabday1"],
+  #tabday2:checked ~ .tabs label[for="tabday2"],
+  #tabday3:checked ~ .tabs label[for="tabday3"]{background:var(--blue); color:#fff; border-color:var(--blue);}
+
+  /* Timeline */
+  .timeline{position:relative; padding-left:26px;}
+  .timeline::before{
+    content:''; position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:var(--border);
+  }
+  .t-item{position:relative; margin-bottom:18px;}
+  .t-item::before{
+    content:''; position:absolute; left:-26px; top:4px; width:14px; height:14px; border-radius:50%;
+    background:var(--blue); border:3px solid #fff; box-shadow:0 0 0 1px var(--blue);
+  }
+  .t-item.updated::before{background:var(--orange); box-shadow:0 0 0 1px var(--orange);}
+  .t-time{font-size:12.5px; font-weight:800; color:var(--blue); margin-bottom:2px;}
+  .t-item.updated .t-time{color:var(--orange);}
+  .t-title{font-size:15px; font-weight:700; margin-bottom:4px;}
+  .t-meta{font-size:12.5px; color:var(--gray); margin-bottom:6px;}
+  .t-meta span{display:inline-block; margin-right:10px;}
+  .t-note{
+    font-size:12.5px; color:#374151; background:var(--lightgray); border-radius:8px; padding:8px 10px; margin-top:4px;
+  }
+  .t-note.flag{background:var(--lightorange); border:1px solid #fed7aa; color:#7c2d12;}
+  .pill{
+    display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px;
+    background:var(--lightblue); color:var(--blue); margin-right:6px;
+  }
+
+  /* Checklist */
+  .cat{margin-bottom:18px;}
+  .cat-head{
+    display:flex; align-items:center; gap:8px; font-weight:800; font-size:14.5px; margin-bottom:8px;
+  }
+  .cat-head .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);}
+  .chk-item{
+    display:flex; gap:10px; align-items:flex-start; background:#fff; border:1px solid var(--border);
+    border-radius:12px; padding:12px 14px; margin-bottom:8px;
+  }
+  .chk-item.flag{border-color:#fed7aa; background:var(--lightorange);}
+  .chk-item input{margin-top:3px; width:17px; height:17px; accent-color:var(--blue); flex-shrink:0;}
+  .chk-item .txt{font-size:13.5px;}
+  .chk-item .txt b{display:block; font-size:14px; margin-bottom:2px;}
+  .req{
+    font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:6px; margin-left:6px;
+    background:#fee2e2; color:var(--red); vertical-align:middle;
+  }
+  .req.opt{background:var(--lightgreen); color:var(--green);}
+
+  footer{
+    text-align:center; padding:26px 20px 10px; font-size:12px; color:var(--gray);
+  }
+  footer a{color:var(--blue);}
+
+  /* ===== Mobile tuning ===== */
+  @media (max-width:600px){
+    .hero{padding:32px 18px 26px; border-radius:0 0 20px 20px;}
+    .hero h1{font-size:21px;}
+    .hero .sub{font-size:12.5px;}
+    .hero .badge{font-size:11.5px; padding:5px 10px;}
+    section{padding:22px 14px 4px;}
+    .alert{margin:16px 14px 0; padding:14px 15px;}
+    .sec-title{font-size:17px;}
+    .card{padding:13px 14px;}
+    .card .value{font-size:13.5px;}
+    .tabs{gap:6px;}
+    .tab-btn{min-width:0; padding:10px 4px; font-size:12px; border-radius:10px;}
+    .timeline{padding-left:20px;}
+    .t-item::before{left:-20px; width:12px; height:12px;}
+    .t-title{font-size:14px;}
+    .t-time{font-size:12px;}
+    .t-note, .chk-item .txt{font-size:12.5px;}
+    .chk-item{padding:11px 12px;}
+    .chk-item .txt b{font-size:13.5px;}
+  }
+  @media (max-width:360px){
+    .hero h1{font-size:18.5px;}
+    .tab-btn{font-size:11px; padding:9px 2px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Family Trip Guide</div>
+    <h1>🗾 2026 후쿠오카 가족여행</h1>
+    <div class="sub">2026.08.01(토) ~ 08.03(월) · 2박 3일 · 가족 6명</div>
+    <div class="badges">
+      <div class="badge">✈️ 제주항공 7C1451</div>
+      <div class="badge">🏨 펠리체 하카타</div>
+      <div class="badge">🚇 지하철+도보 중심</div>
+    </div>
+  </div>
+
+  <div class="alert">
+    <h3>⚠️ 출국 전 꼭 확인하세요</h3>
+    <p>① 항공권 예약번호 <b>UEFT7Q</b>는 편명이 아닌 예약관리번호(PNR)입니다. 전자항공권으로 실제 편명·시간을 다시 확인하세요.</p>
+    <p>② 2026년 <b>7월 1일부터 일본 출국세가 1,000엔 → 3,000엔으로 3배 인상</b>됩니다. 6명 기준 최대 18,000엔(약 16만원) 추가 부담 가능 — 귀국편 발권일을 확인하세요.</p>
+  </div>
+
+  <!-- 여행 개요 -->
+  <section>
+    <div class="sec-title">📋 여행 개요</div>
+    <p class="sec-desc">가족 모두가 한눈에 볼 수 있는 기본 정보입니다.</p>
+    <div class="grid">
+      <div class="card"><div class="label">인원</div><div class="value">총 6명 (50대 2 · 30대 초중반 2 · 20대 초중반 1 · 19세 1)</div></div>
+      <div class="card"><div class="label">숙소</div><div class="value">펠리체 하카타 (하카타역 동쪽 도보권)</div></div>
+      <div class="card"><div class="label">가는편</div><div class="value">제주항공 7C1451 · 부산 08/01 07:00 출발</div></div>
+      <div class="card"><div class="label">오는편</div><div class="value">후쿠오카 → 부산 · 08/03 14:55 출발</div></div>
+      <div class="card"><div class="label">이동수단</div><div class="value">렌터카 없음 · 버스/지하철/도보 중심</div></div>
+      <div class="card"><div class="label">지하철 1일권</div><div class="value">성인 640엔 (탑승 적으면 IC카드 우선)</div></div>
+      <div class="card warn wide">
+        <div class="label">⚠️ 2026년 최신 변수</div>
+        <div class="value">8월은 태풍 시즌(연 3~5회 규슈 접근) · 자외선지수 11+ "위험" 수준 · 평균기온 25~33도, 체감 35도</div>
+        <div class="note">출국 3~5일 전 태풍 진로와 기상특보를 반드시 재확인하세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 일정 -->
+  <section>
+    <div class="sec-title">🗓️ 일자별 일정</div>
+    <p class="sec-desc">주황색 점 = 이번에 새로 보완된 항목입니다.</p>
+    <input type="radio" name="daytab" id="tabday1" class="tab-radio" checked>
+    <input type="radio" name="daytab" id="tabday2" class="tab-radio">
+    <input type="radio" name="daytab" id="tabday3" class="tab-radio">
+    <div class="tabs">
+      <label for="tabday1" class="tab-btn">1일차 (8/1 토)</label>
+      <label for="tabday2" class="tab-btn">2일차 (8/2 일)</label>
+      <label for="tabday3" class="tab-btn">3일차 (8/3 월)</label>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-panel" id="day1">
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-time">08:30–09:30</div>
+          <div class="t-title">입국 절차 및 수하물 수령</div>
+          <div class="t-meta"><span>📍 국제선 도착 로비</span></div>
+          <div class="t-note">Visit Japan Web 2D 코드 준비. 2026년부터 입국심사+세관신고 QR이 하나로 통합됐습니다.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">09:30–10:15</div>
+          <div class="t-title">공항 → 하카타역 (버스)</div>
+          <div class="t-meta"><span>🚌 국제선 버스정류장 6·7/11번</span></div>
+          <div class="t-note">6명+캐리어 기준 지하철보다 환승이 적은 버스 추천.</div>
+        </div>
+        <div class="t-item updated">
+          <div class="t-time">10:15–11:20</div>
+          <div class="t-title">하카타역 짐 보관 및 가벼운 아침</div>
+          <div class="t-note flag">⚠ 대형 코인로커는 성수기 만석 가능 — JR큐슈 트래블러스서비스센터 유인보관 또는 <b>ecbo cloak</b> 앱을 백업으로 준비하세요.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">11:20–12:35</div>
+          <div class="t-title">구시다신사 · 카와바타 상점가</div>
+          <div class="t-note">나나쿠마선 1정거장 또는 도보. 한낮 전 짧게 관람.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">12:35–15:00</div>
+          <div class="t-title">캐널시티 하카타 점심 · 쇼핑 · 카페</div>
+          <div class="t-note">폭염·비 대응 가능한 실내 위주 일정.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">15:00–17:30</div>
+          <div class="t-title">숙소 체크인 및 휴식</div>
+          <div class="t-note">휴식 90분 이상 확보. 체크인 가능 시각은 숙소 규정 재확인.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">18:00–19:40</div>
+          <div class="t-title">하카타역 동쪽 저녁 식사</div>
+          <div class="t-note">모츠나베 · 우동 · 돈카츠 등 6명 예약 가능한 식당 우선.</div>
+        </div>
+        <div class="t-item updated">
+          <div class="t-time">19:40–21:00</div>
+          <div class="t-title">나카스 강변 · 야타이 산책</div>
+          <div class="t-note flag">⚠ 야타이는 일요일 휴무가 많고 우천·강풍 시 미영업 가능 — "저녁 식사"가 아닌 <b>산책·간식</b> 목적으로 기대치를 낮추세요.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-panel" id="day2">
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-time">08:00–08:50</div>
+          <div class="t-title">아침 식사</div>
+          <div class="t-note">다자이후 이동 전 물 · 양산 · 자외선차단제 준비.</div>
+        </div>
+        <div class="t-item updated">
+          <div class="t-time">09:00–09:50</div>
+          <div class="t-title">하카타 → 다자이후 (Tabito 버스)</div>
+          <div class="t-meta"><span>🚌 하카타버스터미널 1F 11번 승강장</span><span>💴 IC 780엔 / 현금 800엔</span></div>
+          <div class="t-note flag">⚠ 8월 일요일 오전은 혼잡 가능 — 예정 시각보다 <b>10~15분 일찍</b> 승강장 도착 권장, 만석 시 나뉘어 탑승 가능성 염두.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">10:00–12:30</div>
+          <div class="t-title">다자이후 텐만구 · 참배길</div>
+          <div class="t-note">역에서 경내까지 도보 약 5분. 신사·참배길 중심.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">12:30–13:40</div>
+          <div class="t-title">다자이후 점심 · 간식</div>
+          <div class="t-note">6명 착석 가능 식당 우선. 우메가에모치는 짧게.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">13:40–14:40</div>
+          <div class="t-title">다자이후 → 텐진 (니시테쓰 전철)</div>
+          <div class="t-note">다자이후선 → 후쓰카이치 환승 → 텐진오무타선.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">14:40–16:20</div>
+          <div class="t-title">텐진 지하상가 휴식 · 쇼핑</div>
+          <div class="t-note">상점 10:00~20:00 · 음식점 10:00~21:00. 폭염 대응 실내 일정.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">16:20–17:40</div>
+          <div class="t-title">선택 A: 오호리공원 / 선택 B: 텐진 실내 연장</div>
+          <div class="t-note">오호리코엔역에서 도보 7분. 더위 심하면 생략하고 텐진 실내로 대체.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">18:00–20:00</div>
+          <div class="t-title">저녁: 해산물 / 미즈타키 / 이자카야</div>
+          <div class="t-note">6명 예약 권장, 일요일 저녁 대기 방지.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-panel" id="day3">
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-time">08:00–09:20</div>
+          <div class="t-title">아침 식사 · 짐 정리</div>
+          <div class="t-note">보조배터리는 위탁수하물 불가 — 기내 휴대만 가능.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">09:30–10:00</div>
+          <div class="t-title">체크아웃 → 하카타역</div>
+          <div class="t-note">짐 많으면 이동시간 여유 있게.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">10:00–11:25</div>
+          <div class="t-title">하카타역 기념품 · 점심 구매</div>
+          <div class="t-note">공항 이동 전 캐리어 · 여권 재확인.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">11:30–12:10</div>
+          <div class="t-title">하카타역 → 국제선 (공항버스)</div>
+          <div class="t-note">14:55 출발 기준 12:15 전후 공항 도착 목표. <b>기본안은 버스.</b></div>
+        </div>
+        <div class="t-item updated">
+          <div class="t-time">대안</div>
+          <div class="t-title">지하철 + 국내선-국제선 무료 셔틀</div>
+          <div class="t-note flag">⚠ 셔틀 자체는 11분이지만 대기·이동 포함 실제 <b>20~25분</b> 소요 — 여유 20분 미만이면 이 경로 대신 버스 이용.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">12:15–14:30</div>
+          <div class="t-title">국제선 출국 수속 · 점심 · 면세</div>
+          <div class="t-note">액체류 100ml/총 1L 투명 지퍼백 규정 확인.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">14:55</div>
+          <div class="t-title">후쿠오카 출발 → 부산</div>
+          <div class="t-note">탑승구 변경 수시 확인.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 체크리스트 -->
+  <section>
+    <div class="sec-title">✅ 출국 전 체크리스트</div>
+    <p class="sec-desc">가족 각자 담당을 나눠서 체크해보세요. (화면에서 직접 체크 가능, 저장은 되지 않아요)</p>
+
+    <div class="cat">
+      <div class="cat-head"><span class="dot"></span>입국 · 세관</div>
+      <label class="chk-item"><input type="checkbox"><span class="txt"><b>여권 유효성 확인 <span class="req">필수</span></b>6명 전원 영문명 · 만료일 · 항공권 영문명 일치 확인 (출국 2~4주 전)</span></label>
+      <label class="chk-item"><input type="checkbox"><span class="txt"><b>비자 면제 확인 <span class="req">필수</span></b>일반 관광 90일 체류 범위 내 (한국은 무비자)</span></label>
+      <label class="chk-item flag"><input type="checkbox"><span class="txt"><b>Visit Japan Web 등록 <span class="req opt">권장</span></b>2026년부터 입국심사+세관신고 QR 통합. 대표자가 가족 6명 동반등록 가능하나, 20대·19세 자녀도 각자 여권정보 입력 필요 (출국 3~7일 전)</span></label>
+      <label class="chk-item flag"><input type="checkbox"><span class="txt"><b>세관 신고 준비 <span class="req">필수</span></b>기내 종이신고서 미배포 사례 많음 — VJW 전자신고가 기본, 종이 원하면 입국장 카운터에서 별도 수령</span></label>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><span class="dot" style="background:var(--green)"></span>검역</div>
+      <label class="chk-item"><input type="checkbox"><span class="txt"><b>육류 · 과일 · 채소 반입 금지 <span class="req">필수</span></b>김밥 · 햄샌드위치 · 육포 · 과일 등 제외</span></label>
+      <label class="chk-item"><input type="checkbox"><span class="txt"><b>육가공품 반입 금지 <span class="req">필수</span></b>진공포장 · 가열 · 면세점 구매도 대부분 불가, 위반 시 처벌 가능</span></label>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><span class="dot" style="background:var(--orange)"></span>통신 · 교통 · 짐</div>
+      <label class="chk-item flag"><input type="checkbox"><span class="txt"><b>eSIM/로밍 준비 <span class="req">필수</span></b>2026년 후기 기준 eSIM 선호도↑ (도착 즉시 개통). 1인 1주 10GB+ 권장, 기기별 지원 여부 확인</span></label>
+      <label class="chk-item"><input type="checkbox"><span class="txt"><b>IC카드/현금 준비 <span class="req opt">권장</span></b>6명 각자 결제수단 분리</span></label>
+      <label class="chk-item flag"><input type="checkbox"><span class="txt"><b>짐 보관 백업 <span class="req opt">권장</span></b>ecbo cloak 등 사전예약형 짐보관 앱 미리 설치</span></label>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><span class="dot" style="background:var(--red)"></span>비용 · 항공</div>
+      <label class="chk-item flag"><input type="checkbox"><span class="txt"><b>출국세 인상 확인 <span class="req">필수</span></b>2026.7.1부터 1,000엔→3,000엔. 귀국편 발권일 확인, 6명 최대 18,000엔 추가 가능</span></label>
+      <label class="chk-item flag"><input type="checkbox"><span class="txt"><b>항공편 재확인 <span class="req">필수</span></b>'제주항공 7C1451'로 추정했으나 전자항공권으로 최종 확인 필요 (PNR UEFT7Q만으로는 편명 확정 불가)</span></label>
+      <label class="chk-item"><input type="checkbox"><span class="txt"><b>해외여행보험 <span class="req opt">권장</span></b>가족 6명 의료 · 휴대품 · 항공지연 보장 범위 확인</span></label>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><span class="dot" style="background:var(--blue)"></span>건강 · 예약</div>
+      <label class="chk-item flag"><input type="checkbox"><span class="txt"><b>상비약 · 폭염 · 태풍 대비 <span class="req opt">권장</span></b>해열진통제 · 소화제 · 밴드 · 양산 · 휴대선풍기 · 우산(태풍 대비) · 선크림SPF50+</span></label>
+      <label class="chk-item"><input type="checkbox"><span class="txt"><b>저녁 식당 2회 예약 <span class="req opt">권장</span></b>6명 테이블 · 금연 · 카드결제 가능 여부 확인</span></label>
+    </div>
+  </section>
+
+  <footer>
+    전체 근거 자료(공식 사이트 URL 포함)는 <b>2026_후쿠오카_가족여행_최종계획_수정본.xlsx</b> 문서의 '공식 출처' 시트를 참고하세요.<br>
+    확인일: 2026-07-19 · 여행 전 3~5일 이내 최신 정보로 재확인 권장
+  </footer>
+
+</div>
+
+</body>
+</html>
